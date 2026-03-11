@@ -9,19 +9,21 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+
 <style>
 
 *{
 margin:0;
 padding:0;
 box-sizing:border-box;
-font-family:Inter;
+font-family:'Inter',sans-serif;
 }
 
 body{
-background:#0a0f1c;
+background:#0b0f19;
 color:white;
-line-height:1.6;
+overflow-x:hidden;
 }
 
 /* NAVBAR */
@@ -29,11 +31,11 @@ line-height:1.6;
 nav{
 display:flex;
 justify-content:space-between;
-padding:20px 10%;
+padding:20px 8%;
 background:#020617;
-position:sticky;
-top:0;
-z-index:10;
+position:fixed;
+width:100%;
+z-index:100;
 }
 
 nav a{
@@ -45,17 +47,22 @@ margin-left:20px;
 /* HERO */
 
 .hero{
-height:90vh;
+height:100vh;
 display:flex;
-flex-direction:column;
-justify-content:center;
 align-items:center;
-text-align:center;
-background:linear-gradient(120deg,#020617,#111827);
+justify-content:center;
+gap:60px;
+padding:80px 8%;
+position:relative;
+}
+
+.hero-text{
+max-width:520px;
+z-index:2;
 }
 
 .hero h1{
-font-size:60px;
+font-size:52px;
 }
 
 .hero span{
@@ -63,47 +70,70 @@ color:#38bdf8;
 }
 
 .hero p{
-max-width:700px;
 margin-top:20px;
-color:#9ca3af;
+color:#cbd5f5;
 }
 
 .hero button{
-margin-top:30px;
-padding:14px 30px;
-background:#38bdf8;
+margin-top:20px;
+padding:12px 26px;
 border:none;
-border-radius:30px;
+border-radius:25px;
+background:#38bdf8;
+color:black;
 font-weight:600;
 cursor:pointer;
 }
 
-/* SECTION */
+/* PROFILE IMAGE */
+
+.profile img{
+width:280px;
+border-radius:20px;
+box-shadow:0 0 40px rgba(56,189,248,0.5);
+}
+
+/* 3D GLOBE */
+
+#globe{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+opacity:0.25;
+z-index:0;
+}
+
+/* SECTIONS */
 
 section{
-padding:80px 10%;
+padding:80px 8%;
 }
 
 h2{
+text-align:center;
+margin-bottom:40px;
 font-size:34px;
-margin-bottom:30px;
 }
+
+/* GRID */
 
 .grid{
 display:grid;
-grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
 gap:30px;
 }
 
 .card{
 background:#111827;
 padding:30px;
-border-radius:10px;
-transition:.3s;
+border-radius:12px;
+transition:0.3s;
 }
 
 .card:hover{
-transform:translateY(-8px);
+transform:translateY(-6px);
 background:#1f2937;
 }
 
@@ -112,6 +142,8 @@ background:#1f2937;
 .timeline{
 border-left:3px solid #38bdf8;
 padding-left:20px;
+max-width:800px;
+margin:auto;
 }
 
 .job{
@@ -125,30 +157,58 @@ color:#38bdf8;
 /* SKILLS */
 
 .skills span{
+display:inline-block;
 background:#1f2937;
-padding:10px 16px;
+padding:10px 14px;
 border-radius:20px;
 margin:6px;
-display:inline-block;
 }
 
-/* FOOTER */
+/* CHATBOT */
+
+#chat-button{
+
+position:fixed;
+bottom:25px;
+right:25px;
+background:#38bdf8;
+color:black;
+padding:12px 16px;
+border-radius:20px;
+cursor:pointer;
+font-weight:600;
+
+}
+
+#chat-box{
+
+display:none;
+
+position:fixed;
+bottom:80px;
+right:20px;
+
+width:300px;
+
+background:#111827;
+padding:15px;
+border-radius:10px;
+
+}
+
+#chat-box input{
+width:100%;
+padding:8px;
+margin-top:10px;
+border:none;
+border-radius:5px;
+}
 
 footer{
 text-align:center;
-padding:40px;
+padding:30px;
 background:#020617;
-color:#9ca3af;
-}
-
-/* MOBILE */
-
-@media(max-width:768px){
-
-.hero h1{
-font-size:42px;
-}
-
+color:#94a3b8;
 }
 
 </style>
@@ -165,7 +225,6 @@ font-size:42px;
 
 <a href="#about">About</a>
 <a href="#experience">Experience</a>
-<a href="#architecture">Architecture</a>
 <a href="#training">Training</a>
 <a href="#contact">Contact</a>
 
@@ -173,22 +232,32 @@ font-size:42px;
 
 </nav>
 
+<div id="globe"></div>
+
 <section class="hero">
+
+<div class="hero-text">
 
 <h1>Kumar Gaurav <span>Jaiswal</span></h1>
 
 <p>
 
-Oracle Cloud Integration Leader designing enterprise architectures
+Oracle Cloud Integration Architect designing enterprise architectures
 and global ERP transformations across US, Europe, Middle East and APAC.
 
 </p>
 
-<button onclick="location.href='#contact'">
-
-Connect With Me
-
+<button onclick="window.open('https://www.linkedin.com/in/kumar-the-prince/')">
+View LinkedIn
 </button>
+
+</div>
+
+<div class="profile">
+
+<img src="profile.jpg">
+
+</div>
 
 </section>
 
@@ -199,29 +268,15 @@ Connect With Me
 <div class="grid">
 
 <div class="card">
-
-<p>
-
-Technology leader with 13+ years of experience delivering
-enterprise Oracle Cloud transformations.
-
-Specialized in Oracle Integration Cloud, API architecture,
-and multi-country ERP integrations.
-
-</p>
-
+13+ years delivering Oracle Cloud ERP / HCM / SCM transformations.
 </div>
 
 <div class="card">
+Expert in Oracle Integration Cloud and enterprise API architecture.
+</div>
 
-<p>
-
-Experienced in designing scalable enterprise ecosystems
-integrating HR, Payroll, Finance and Supply Chain systems
-across global organizations.
-
-</p>
-
+<div class="card">
+Global delivery experience across US, UK, India and APAC.
 </div>
 
 </div>
@@ -235,64 +290,24 @@ across global organizations.
 <div class="timeline">
 
 <div class="job">
-
 <h3>Yum! Brands</h3>
-
-<p>Cloud Integration Leader</p>
-
-<p>Leading Oracle-ADP integration architecture and global HR transformation.</p>
-
+Cloud Integration Leader
 </div>
 
 <div class="job">
-
 <h3>Accenture</h3>
-
-<p>Technical Manager</p>
-
-<p>Enterprise Oracle Cloud integrations and reporting solutions.</p>
-
+Technical Manager
 </div>
 
 <div class="job">
-
 <h3>The Hackett Group</h3>
-
-<p>Cloud Integrations Lead</p>
-
-<p>Built Order-to-Cash automation and enterprise integration layers.</p>
-
+Cloud Integrations Lead
 </div>
 
 <div class="job">
-
 <h3>Infosys</h3>
-
-<p>Oracle Applications Consultant</p>
-
-<p>ERP integrations, OAF development and global ERP implementations.</p>
-
+Oracle Applications Consultant
 </div>
-
-</div>
-
-</section>
-
-<section id="architecture">
-
-<h2>Architecture Expertise</h2>
-
-<div class="skills">
-
-<span>Oracle Integration Cloud</span>
-<span>Oracle ERP Cloud</span>
-<span>API Architecture</span>
-<span>REST & SOAP</span>
-<span>BI Publisher</span>
-<span>FBDI / HDL</span>
-<span>PL/SQL</span>
-<span>CI/CD</span>
-<span>Azure Fundamentals</span>
 
 </div>
 
@@ -300,34 +315,18 @@ across global organizations.
 
 <section id="training">
 
-<h2>Training & Mentorship</h2>
+<h2>Training & Consulting</h2>
 
 <div class="grid">
 
 <div class="card">
-
 <h3>Oracle Integration Cloud Bootcamp</h3>
-
-<p>
-
-Hands-on training on enterprise integrations,
-real project use cases and interview preparation.
-
-</p>
-
+Hands-on enterprise integration training.
 </div>
 
 <div class="card">
-
-<h3>Architecture Mentoring</h3>
-
-<p>
-
-Mentoring developers and architects to build scalable
-cloud integration architectures.
-
-</p>
-
+<h3>Enterprise Integration Consulting</h3>
+Architecture advisory for organizations.
 </div>
 
 </div>
@@ -341,12 +340,13 @@ cloud integration architectures.
 <div class="card">
 
 <p>Email: kumargaurav2431@outlook.com</p>
-
 <p>Phone: +91 7757052001</p>
 
-<p>Location: New Delhi, India</p>
+<a href="https://www.linkedin.com/in/kumar-the-prince/" target="_blank">
 
-<p>LinkedIn: Add your LinkedIn profile link</p>
+LinkedIn Profile
+
+</a>
 
 </div>
 
@@ -354,10 +354,66 @@ cloud integration architectures.
 
 <footer>
 
-<p>© 2026 Kumar Gaurav Jaiswal | Oracle Cloud Architect</p>
+© 2026 Kumar Gaurav Jaiswal | Oracle Cloud Architect
 
 </footer>
 
-</body>
+<div id="chat-button" onclick="toggleChat()">Chat</div>
 
+<div id="chat-box">
+
+Hi 👋 I'm Kumar's assistant.  
+How can I help?
+
+<input type="text" placeholder="Ask something...">
+
+</div>
+
+<script>
+
+function toggleChat(){
+
+let box=document.getElementById("chat-box");
+
+box.style.display = box.style.display === "block" ? "none" : "block";
+
+}
+
+/* 3D Globe */
+
+const scene=new THREE.Scene();
+
+const camera=new THREE.PerspectiveCamera(75,window.innerWidth/window.innerHeight,0.1,1000);
+
+const renderer=new THREE.WebGLRenderer({alpha:true});
+
+renderer.setSize(window.innerWidth,window.innerHeight);
+
+document.getElementById("globe").appendChild(renderer.domElement);
+
+const geometry=new THREE.SphereGeometry(2,32,32);
+
+const material=new THREE.MeshBasicMaterial({wireframe:true,color:0x38bdf8});
+
+const globe=new THREE.Mesh(geometry,material);
+
+scene.add(globe);
+
+camera.position.z=5;
+
+function animate(){
+
+requestAnimationFrame(animate);
+
+globe.rotation.y+=0.002;
+
+renderer.render(scene,camera);
+
+}
+
+animate();
+
+</script>
+
+</body>
 </html>
