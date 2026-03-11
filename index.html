@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Kumar Gaurav Jaiswal | Oracle Cloud Architect</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Inter;
+}
+
+body{
+background:#0a0f1c;
+color:white;
+line-height:1.6;
+}
+
+/* NAVBAR */
+
+nav{
+display:flex;
+justify-content:space-between;
+padding:20px 10%;
+background:#020617;
+position:sticky;
+top:0;
+z-index:10;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+}
+
+/* HERO */
+
+.hero{
+height:90vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+background:linear-gradient(120deg,#020617,#111827);
+}
+
+.hero h1{
+font-size:60px;
+}
+
+.hero span{
+color:#38bdf8;
+}
+
+.hero p{
+max-width:700px;
+margin-top:20px;
+color:#9ca3af;
+}
+
+.hero button{
+margin-top:30px;
+padding:14px 30px;
+background:#38bdf8;
+border:none;
+border-radius:30px;
+font-weight:600;
+cursor:pointer;
+}
+
+/* SECTION */
+
+section{
+padding:80px 10%;
+}
+
+h2{
+font-size:34px;
+margin-bottom:30px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:30px;
+}
+
+.card{
+background:#111827;
+padding:30px;
+border-radius:10px;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+background:#1f2937;
+}
+
+/* TIMELINE */
+
+.timeline{
+border-left:3px solid #38bdf8;
+padding-left:20px;
+}
+
+.job{
+margin-bottom:35px;
+}
+
+.job h3{
+color:#38bdf8;
+}
+
+/* SKILLS */
+
+.skills span{
+background:#1f2937;
+padding:10px 16px;
+border-radius:20px;
+margin:6px;
+display:inline-block;
+}
+
+/* FOOTER */
+
+footer{
+text-align:center;
+padding:40px;
+background:#020617;
+color:#9ca3af;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:42px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<h3>Kumar Jaiswal</h3>
+
+<div>
+
+<a href="#about">About</a>
+<a href="#experience">Experience</a>
+<a href="#architecture">Architecture</a>
+<a href="#training">Training</a>
+<a href="#contact">Contact</a>
+
+</div>
+
+</nav>
+
+<section class="hero">
+
+<h1>Kumar Gaurav <span>Jaiswal</span></h1>
+
+<p>
+
+Oracle Cloud Integration Leader designing enterprise architectures
+and global ERP transformations across US, Europe, Middle East and APAC.
+
+</p>
+
+<button onclick="location.href='#contact'">
+
+Connect With Me
+
+</button>
+
+</section>
+
+<section id="about">
+
+<h2>About</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<p>
+
+Technology leader with 13+ years of experience delivering
+enterprise Oracle Cloud transformations.
+
+Specialized in Oracle Integration Cloud, API architecture,
+and multi-country ERP integrations.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<p>
+
+Experienced in designing scalable enterprise ecosystems
+integrating HR, Payroll, Finance and Supply Chain systems
+across global organizations.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="experience">
+
+<h2>Professional Journey</h2>
+
+<div class="timeline">
+
+<div class="job">
+
+<h3>Yum! Brands</h3>
+
+<p>Cloud Integration Leader</p>
+
+<p>Leading Oracle-ADP integration architecture and global HR transformation.</p>
+
+</div>
+
+<div class="job">
+
+<h3>Accenture</h3>
+
+<p>Technical Manager</p>
+
+<p>Enterprise Oracle Cloud integrations and reporting solutions.</p>
+
+</div>
+
+<div class="job">
+
+<h3>The Hackett Group</h3>
+
+<p>Cloud Integrations Lead</p>
+
+<p>Built Order-to-Cash automation and enterprise integration layers.</p>
+
+</div>
+
+<div class="job">
+
+<h3>Infosys</h3>
+
+<p>Oracle Applications Consultant</p>
+
+<p>ERP integrations, OAF development and global ERP implementations.</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="architecture">
+
+<h2>Architecture Expertise</h2>
+
+<div class="skills">
+
+<span>Oracle Integration Cloud</span>
+<span>Oracle ERP Cloud</span>
+<span>API Architecture</span>
+<span>REST & SOAP</span>
+<span>BI Publisher</span>
+<span>FBDI / HDL</span>
+<span>PL/SQL</span>
+<span>CI/CD</span>
+<span>Azure Fundamentals</span>
+
+</div>
+
+</section>
+
+<section id="training">
+
+<h2>Training & Mentorship</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>Oracle Integration Cloud Bootcamp</h3>
+
+<p>
+
+Hands-on training on enterprise integrations,
+real project use cases and interview preparation.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Architecture Mentoring</h3>
+
+<p>
+
+Mentoring developers and architects to build scalable
+cloud integration architectures.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="contact">
+
+<h2>Contact</h2>
+
+<div class="card">
+
+<p>Email: kumargaurav2431@outlook.com</p>
+
+<p>Phone: +91 7757052001</p>
+
+<p>Location: New Delhi, India</p>
+
+<p>LinkedIn: Add your LinkedIn profile link</p>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>© 2026 Kumar Gaurav Jaiswal | Oracle Cloud Architect</p>
+
+</footer>
+
+</body>
+
+</html>
