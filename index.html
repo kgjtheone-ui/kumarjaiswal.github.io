@@ -60,7 +60,7 @@ nav .me b{color:var(--red)}
 nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;overflow-x:auto}
 nav ul a{display:block;padding:10px 12px;text-decoration:none;font-weight:500;font-size:15px;border-radius:8px;white-space:nowrap}
 nav ul a:hover{background:var(--bg)}
-@media(max-width:720px){nav ul li:not(:last-child){display:none}}
+@media(max-width:720px){nav .wrap{flex-wrap:wrap;gap:0;padding-top:8px}nav ul{width:100%;padding-bottom:6px;margin-left:-12px}}
 </style>
 <nav><div class="wrap">
   <a class="me" href="#top">Kumar Gaurav Jaiswal<b>.</b></a>
@@ -79,7 +79,7 @@ nav ul a:hover{background:var(--bg)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
 .hero h1{font-size:clamp(40px,6vw,64px);letter-spacing:-.01em}
 .hero .role{font-size:clamp(20px,2.2vw,26px);font-weight:600;margin:14px 0 18px}
-.hero .role span{color:var(--red)}
+.hero .role span{display:block;color:var(--red);font-size:.72em;font-weight:600;margin-top:6px}
 .hero p{font-size:17px;color:var(--soft);max-width:34em;margin:0 0 28px}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
 .face{display:block;width:112px;height:112px;border-radius:50%;object-fit:cover;border:4px solid var(--bg);box-shadow:0 0 0 2px var(--red);margin-bottom:22px}
@@ -98,7 +98,7 @@ nav ul a:hover{background:var(--bg)}
   <div>
     <img class="face" src="profile.jpg?v=3" alt="Portrait of Kumar Gaurav Jaiswal" width="112" height="112" fetchpriority="high">
     <h1>Kumar Gaurav Jaiswal</h1>
-    <div class="role">Enterprise Architect &amp; Integrations Leader <span>·</span> Oracle Cloud ERP, HCM &amp; OIC</div>
+    <div class="role">Enterprise Architect &amp; Integrations Leader<span>Oracle Cloud ERP, HCM &amp; OIC · AI agents in the enterprise</span></div>
     <p>I connect enterprise systems so a business runs as one: Oracle Cloud ERP, HCM, payroll, partners and now AI agents. 13+ years and 100+ integrations for global clients, based in Gurugram, India.</p>
     <div class="ctas">
       <a class="btn main" href="https://www.linkedin.com/in/kumar-the-prince/">Connect on LinkedIn</a>
